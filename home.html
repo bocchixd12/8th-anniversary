@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Our Story ❤️</title>
+
+<style>
+
+body{
+
+    margin:0;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+
+    font-family:cursive;
+
+    color:white;
+
+}
+
+
+.love-message{
+
+    width:80%;
+
+    max-width:700px;
+
+    text-align:center;
+
+}
+
+
+
+/* Picture at the top */
+
+.top-photo{
+
+    margin-bottom:30px;
+
+    cursor:pointer;
+
+}
+
+
+
+.top-photo img{
+
+    width:250px;
+
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid white;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+    transition:.7s;
+
+}
+
+
+.top-photo img.show{
+
+    transform:scale(1.15) rotate(5deg);
+
+}
+
+
+
+.top-photo p{
+
+    font-size:20px;
+
+}
+
+
+
+h1{
+
+    font-size:45px;
+
+}
+
+
+
+.love-message p{
+
+    font-size:22px;
+
+    line-height:1.7;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="love-message">
+
+
+    <div class="top-photo" onclick="showPhoto()">
+
+        <img id="lovePic" src="IMG-20260627-WA0029.jpg">
+
+        <p>
+            Touch the picture ❤️
+        </p>
+
+    </div>
+
+
+
+    <h1>
+        Our Story ❤️
+    </h1>
+
+
+
+    <p>
+
+        On this day, <b>20 November</b>, something truly special happened.
+
+        <br><br>
+
+        It was the day you became my girlfriend, and from that moment,
+        my life became happier because I had you by my side.
+
+        <br><br>
+
+        Every laugh, every conversation, every little moment with you
+        became a memory I will always keep.
+
+        <br><br>
+
+        I don't regret a single second of choosing you.
+
+        <br><br>
+
+        I am so grateful for you, and I hope we keep growing together,
+        creating more memories, and sharing many more beautiful days.
+
+        <br><br>
+
+        I love you so much ❤️
+
+    </p>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function showPhoto(){
+
+    let pic=document.getElementById("lovePic");
+
+    pic.classList.add("show");
+
+
+    setTimeout(()=>{
+
+        pic.classList.remove("show");
+
+    },700);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Our Album ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:cursive;
+
+    background:linear-gradient(135deg,#ffd6e0,#fff0f5);
+
+}
+
+
+
+/* BOOK */
+
+.book{
+
+    width:380px;
+
+    height:480px;
+
+    position:relative;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+
+    transition:2s;
+
+}
+
+
+
+/* COVER */
+
+.cover{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    top:0;
+
+    left:0;
+
+
+    background:
+    linear-gradient(135deg,#a83279,#d38312);
+
+
+    border-radius:25px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+
+    color:white;
+
+    z-index:5;
+
+}
+
+
+
+.cover h1{
+
+    font-size:42px;
+
+    text-align:center;
+
+}
+
+
+
+.cover p{
+
+    font-size:22px;
+
+}
+
+
+
+button{
+
+
+    margin-top:30px;
+
+
+    padding:15px 40px;
+
+
+    border:none;
+
+
+    border-radius:30px;
+
+
+    background:white;
+
+
+    color:#c2185b;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+/* ALBUM */
+
+
+.album{
+
+    width:100%;
+
+    height:100%;
+
+
+    background:white;
+
+
+    padding:20px;
+
+
+    display:none;
+
+
+    text-align:center;
+
+
+}
+
+
+
+.album img{
+
+
+    width:100%;
+
+
+    height:330px;
+
+
+    object-fit:cover;
+
+
+    border-radius:20px;
+
+
+    transition:1s;
+
+
+}
+
+
+
+.album p{
+
+
+    color:#d81b60;
+
+
+    font-size:20px;
+
+
+}
+
+
+
+
+/* FINAL MESSAGE */
+
+
+.final{
+
+
+    display:none;
+
+
+    width:80%;
+
+
+    text-align:center;
+
+
+    color:#d81b60;
+
+
+    font-size:28px;
+
+
+}
+
+
+
+
+.by{
+
+
+    position:fixed;
+
+
+    bottom:15px;
+
+
+    width:100%;
+
+
+    text-align:center;
+
+
+    color:#c2185b;
+
+
+    font-size:18px;
+
+
+}
+
+
+
+
+
+/* FLOATING EMOJIS */
+
+
+.love{
+
+
+    position:fixed;
+
+
+    bottom:-40px;
+
+
+    font-size:30px;
+
+
+    animation:float 7s linear;
+
+
+}
+
+
+
+@keyframes float{
+
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0);
+
+        opacity:1;
+
+    }
+
+
+
+    to{
+
+
+        transform:
+        translateY(-800px)
+        rotate(360deg);
+
+
+        opacity:0;
+
+
+    }
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+
+<div class="book" id="book">
+
+
+
+<div class="cover" id="cover">
+
+
+<h1>
+Our Love Story ❤️
+</h1>
+
+
+<p>
+A little book of memories 🌹
+</p>
+
+
+<button onclick="openAlbum()">
+
+Open Album 💕
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="album" id="album">
+
+
+<img id="pic" src="IMG-20260627-WA0000.jpg">
+
+
+<p id="text">
+
+The beginning of our beautiful story ❤️
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="final" id="final">
+
+
+❤️
+
+<br><br>
+
+
+I love you so much.
+
+<br><br>
+
+
+I want to grow old with you,
+make thousands of memories with you,
+and one day sit beside you
+watching these moments again
+with you.
+
+
+<br><br>
+
+
+Forever yours ❤️
+
+
+</div>
+
+
+
+
+
+<div class="by">
+
+By your love ❤️
+
+</div>
+
+
+
+
+
+<script>
+
+
+let photos=[
+
+"IMG-20260627-WA0000.jpg",
+
+"IMG-20260627-WA0017.jpg",
+
+"IMG-20260627-WA0025.jpg",
+
+"IMG-20260627-WA0024.jpg"
+
+];
+
+
+
+let messages=[
+
+"The beginning of our beautiful story ❤️",
+
+"Every moment with you is special 💕",
+
+"Your smile is my favorite memory 😊❤️",
+
+"I want a lifetime full of moments with you 🌸"
+
+];
+
+
+
+let index=0;
+
+
+
+function openAlbum(){
+
+
+document.getElementById("cover")
+.style.display="none";
+
+
+document.getElementById("album")
+.style.display="block";
+
+
+setTimeout(nextPhoto,3000);
+
+
+}
+
+
+
+
+function nextPhoto(){
+
+
+index++;
+
+
+if(index < photos.length){
+
+
+let img=document.getElementById("pic");
+
+
+img.style.opacity=0;
+
+
+
+setTimeout(()=>{
+
+
+img.src=photos[index];
+
+
+document.getElementById("text")
+.innerHTML=messages[index];
+
+
+img.style.opacity=1;
+
+
+},700);
+
+
+
+setTimeout(nextPhoto,3000);
+
+
+
+}
+
+else{
+
+
+finish();
+
+
+}
+
+
+}
+
+
+
+
+
+function finish(){
+
+
+document.getElementById("book")
+.style.opacity=0;
+
+
+
+setTimeout(()=>{
+
+
+document.getElementById("book")
+.style.display="none";
+
+
+document.getElementById("final")
+.style.display="block";
+
+
+},2000);
+
+
+
+}
+
+
+
+
+
+function createLove(){
+
+
+let emojis=[
+
+"❤️",
+"💕",
+"🌹",
+"🌸",
+"🥰",
+"😊",
+"✨",
+"💖"
+
+];
+
+
+let e=document.createElement("div");
+
+
+e.className="love";
+
+
+e.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+
+e.style.left=
+Math.random()*100+"vw";
+
+
+document.body.appendChild(e);
+
+
+
+setTimeout(()=>{
+
+e.remove();
+
+},7000);
+
+
+
+}
+
+
+
+setInterval(createLove,500);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
